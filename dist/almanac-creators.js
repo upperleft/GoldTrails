@@ -69,6 +69,7 @@ if(data){
  function update(sync=true){const values=filters(),visible=records.filter(p=>matchesCreator(p,values)),slugs=new Set(visible.map(p=>p.slug));
   layer?.clearLayers();markers.clear();if(map)for(const p of visible){if(!p.mapPoint)continue;const [x,y]=p.mapPoint;markers.set(p.slug,creatorMarker(window.L,p,[-y,x],{className:'almanac-creator-popup',autoPanPaddingTopLeft:[12,84],autoPanPaddingBottomRight:[12,12],maxHeight:Math.max(120,Math.min(320,map.getSize().y-190))}).addTo(layer));}
   for(const list of [document.querySelector('#almanac-other-creators'),document.querySelector('#almanac-canadian-creators')]){if(!list)continue;const rows=new Map([...list.children].map(li=>[li.dataset.slug,li]));for(const p of sortCreators(records,values.sort)){const li=rows.get(p.slug);if(li){li.hidden=!slugs.has(p.slug);list.append(li);}}}
+  window.dispatchEvent(new CustomEvent('gold-trails:map-filters',{detail:{slugs:[...slugs]}}));
   const mapped=visible.filter(p=>p.mapPoint).length,canadian=visible.filter(p=>p.mapCountry==='CA').length;status.textContent=visible.length+' matching creators · '+mapped+' on the U.S. & Canada map · '+(visible.length-mapped)+' listed below';
   const canadianStatus=document.querySelector('#almanac-canada-status');if(canadianStatus)canadianStatus.textContent=canadian?canadian+' matching Canadian creator'+(canadian===1?'':'s'):'No Canadian creators match these filters. Choose All regions to see the Canadian roster.';
   const canadianSelection=provinces.some(p=>p.dataset.canadaRegion===values.region);
