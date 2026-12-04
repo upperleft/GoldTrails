@@ -29,3 +29,5 @@
 @media(max-width:750px){.site-nav-row{display:inline-flex;max-width:100%;margin:5px 15px 5px 0;border:0;vertical-align:middle}.layout>.left .site-nav-row>a{padding:5px 0}}
 @media(pointer:coarse){.site-nav-help{width:44px;height:44px;flex-basis:44px}}
 @media print{.site-nav-help{display:none!important}}
+
+@media(max-width:360px){header .header-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
