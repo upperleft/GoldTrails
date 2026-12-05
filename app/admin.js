@@ -1,3 +1,4 @@
+import {publishingChallenge,publishingProof,verifyPublishingProof} from './publishing-access.js';
 import {reportTable} from './colorado-referrals.js';
 import {suggestionInbox} from './suggestions.js';
 import {contactCards} from './business-contacts.js';
@@ -115,6 +116,11 @@ export function createAdminHandler({store,config,workspace=null,analyticsStore=n
   try {
    if(!store||!config){send(503,frame('Workspace being prepared','<section class="resource-placeholder"><h2>Administrator setup is pending</h2><p>The public directory remains available.</p></section>'));return true;}
    if(!['GET','HEAD','POST'].includes(req.method)){send(405,'Method not allowed',{Allow:'GET, HEAD, POST'});return true;}
+   if(url.pathname==='/admin/publishing-access/verify/'){
+    const bearer=req.headers.authorization||'';
+    const valid=req.method==='GET' && bearer.startsWith('Bearer ') && verifyPublishingProof(config,bearer.slice(7));
+    send(valid?204:401,'',{'X-Robots-Tag':'noindex, nofollow'});return true;
+   }
    s=await store.session(raw);
    if(req.method==='POST') {
     if(req.headers.origin!==config.origin){send(403,frame('Form expired','<p>Return to the workspace and try again.</p>'));return true;}
@@ -135,6 +141,14 @@ export function createAdminHandler({store,config,workspace=null,analyticsStore=n
     s=await store.newSession(false);sendLogin(200,'','',{'Set-Cookie':sessionCookie(s.raw,ADMIN_LOGIN_FORM_TTL_SECONDS)});return true;
    }
    if(!s?.authenticated){redirect('/admin/login/');return true;}
+   if(url.pathname==='/admin/publishing-access/'){
+    const challenge=req.method==='POST'?f.get('challenge'):url.searchParams.get('challenge');
+    if(!publishingChallenge(challenge)){send(400,frame('Publishing desk sign-in','<p>Start sign-in from your private publishing dashboard.</p>'));return true;}
+    const panel=req.method==='POST'
+     ? '<p>Paste this one-use approval into the publishing desk on the device where you started. It expires in five minutes.</p><label>Approval code<textarea readonly rows="4">'+publishingProof(config,challenge)+'</textarea></label>'
+     : '<p>Approve a sign-in only for the publishing dashboard you opened on your own Mac or paired iPad. The request below must match the confirmation on that device.</p><p>Request <strong>'+challenge.slice(-8)+'</strong></p><form method="post">'+csrf(s)+hidden('challenge',challenge)+'<button class="gold-button">Approve publishing desk sign-in</button></form>';
+    send(200,frame('Publishing desk sign-in',panel),{'Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'});return true;
+   }
    const creatorRepliesView=await creatorRepliesRouter(url,f,s,config.username);
    if(creatorRepliesView){res.setHeader('X-Robots-Tag','noindex, nofollow');if(creatorRepliesView.redirect)redirect(creatorRepliesView.redirect);else send(creatorRepliesView.status||200,frame(creatorRepliesView.title,creatorRepliesView.body));return true;}
    const invitationView=await invitationRouter(url,f,s,config.username);
