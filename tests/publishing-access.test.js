@@ -20,6 +20,7 @@ test('the owner approval page uses existing owner session, origin and CSRF check
  const base='http://127.0.0.1:'+server.address().port+'/admin/publishing-access/';
  const anon=await fetch(base+'?challenge='+challenge,{redirect:'manual'});assert.equal(anon.status,303);
  const page=await fetch(base+'?challenge='+challenge,{headers:{Cookie:cookie}});assert.match(await page.text(),/Approve publishing desk sign-in/);
+ assert.equal(page.headers.get('referrer-policy'),'strict-origin','The approval form must preserve the HTTPS origin on browser POSTs without sending the challenge in the referrer');
  const deny=await fetch(base,{method:'POST',headers:{Origin:origin,Cookie:cookie},body:new URLSearchParams({challenge,csrf:'bogus'})});assert.equal(deny.status,403);
  const approved=await fetch(base,{method:'POST',headers:{Origin:origin,Cookie:cookie},body:new URLSearchParams({challenge,csrf})});
  const code=(await approved.text()).match(/<textarea[^>]*>([a-f0-9.]+)<\/textarea>/)[1];

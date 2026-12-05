@@ -147,7 +147,7 @@ export function createAdminHandler({store,config,workspace=null,analyticsStore=n
     const panel=req.method==='POST'
      ? '<p>Paste this one-use approval into the publishing desk on the device where you started. It expires in five minutes.</p><label>Approval code<textarea readonly rows="4">'+publishingProof(config,challenge)+'</textarea></label>'
      : '<p>Approve a sign-in only for the publishing dashboard you opened on your own Mac or paired iPad. The request below must match the confirmation on that device.</p><p>Request <strong>'+challenge.slice(-8)+'</strong></p><form method="post">'+csrf(s)+hidden('challenge',challenge)+'<button class="gold-button">Approve publishing desk sign-in</button></form>';
-    send(200,frame('Publishing desk sign-in',panel),{'Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'});return true;
+    send(200,frame('Publishing desk sign-in',panel),{'Referrer-Policy':'strict-origin','X-Robots-Tag':'noindex, nofollow'});return true;
    }
    const creatorRepliesView=await creatorRepliesRouter(url,f,s,config.username);
    if(creatorRepliesView){res.setHeader('X-Robots-Tag','noindex, nofollow');if(creatorRepliesView.redirect)redirect(creatorRepliesView.redirect);else send(creatorRepliesView.status||200,frame(creatorRepliesView.title,creatorRepliesView.body));return true;}
