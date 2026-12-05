@@ -4,6 +4,7 @@ import {mergeCatalog} from '../creator-catalog.js';
 import {safeUrl} from '../directory-views.js';
 const products=JSON.parse(readFileSync(new URL('../product-catalog.json',import.meta.url),'utf8')).tables.products;
 const articles=[
+ ["coos-canyon-first-pan", "Your First Pan at Coos Canyon", "What a second wash can tell you in a Byron practice tub, what the visit costs, and where Swift River permission begins.", ["panning", "geology"], ["learn", "locations"], 6],
  ["welcome-stranger", "What Did the Welcome Stranger Really Weigh?", "Follow an Australian nugget from the ground to the bank and compare three weights, two drawings and a missing measurement.", ["history", "geology"], ["learn", "locations"], 15],
  ['gold-after-a-flood','Gold After a Flood','Reassess a changed river after flooding, check safe access, and compare small samples with a useful field notebook.',['river','geology','locations','panning'],['locations','panning','learn'],14],
  ['wet-or-dry-magnet-cleanup','Wet or Dry? Six Creators on Removing Black Sand with a Magnet','Compare six creator accounts of magnetic cleanup, their working conditions, and what the evidence can establish.',['equipment','panning','creators'],['fine','panning','learn'],13],
