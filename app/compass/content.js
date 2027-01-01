@@ -4,6 +4,7 @@ import {mergeCatalog} from '../creator-catalog.js';
 import {safeUrl} from '../directory-views.js';
 const products=JSON.parse(readFileSync(new URL('../product-catalog.json',import.meta.url),'utf8')).tables.products;
 const articles=[
+ ["reading-a-gold-weigh-in", "How Can a 3-Gram Find Outweigh the Day’s Total?", "American Gold Prospectors explains a surprising weigh-in. Try the calculator to compare two days by the bucket and by the hour, then see how much one picker changes.", ["creators", "panning", "sluicing", "history"], ["learn", "sluice"], 19],
  ["gold-in-pyrite", "Can Fool’s Gold Contain Real Gold?", "Compare 15 gold readings from two generations of pyrite, find the one pair that breaks the pattern, and see what a rock assay can tell you.", ["geology", "panning"], ["learn", "first"], 18],
  ["how-far-did-this-gold-flake-travel", "How Far Did This Gold Flake Travel?", "Compare Klondike and Otago gold grains, see what a folded edge reveals, and test a source hunch with two sets of pans.", ["river", "geology", "panning"], ["learn", "locations"], 17],
  ["gold-smelting-flux", "Why Do Gold Smelting Flux Recipes Disagree?", "Compare borax, soda ash and silica in two documented concentrate recipes, then see what a gold button can tell you about recovery.", ["equipment", "geology", "panning"], ["learn", "fine"], 16],
